@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+/* =====================================================================
+   DESIGN TOKENS — ARS BOLTS & NUTS
+   Source: products page design (design references/svg/products/*.svg
+   and design references/prototype/products.html), approved 2026-11-24.
+
+   Every colour/font/radius used by components comes from here, exposed
+   as Tailwind utilities (e.g. bg-navy, text-brand, font-display).
+   ===================================================================== */
+@theme {
+  /* --- Typography --------------------------------------------------- */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter Variable', system-ui, sans-serif;
+
+  /* --- Brand -------------------------------------------------------- */
+  --color-navy: #101c2c; /* header, footer, hero, headings */
+  --color-navy-800: #172536; /* raised surfaces on navy */
+  --color-steel: #263445; /* dropdowns, secondary headings, labels */
+
+  --color-brand: #f07824; /* design orange: accents, text/lines ON NAVY (6.06:1) */
+  --color-brand-hover: #f58c42;
+  --color-brand-strong: #c2540e; /* orange TEXT on white/light backgrounds (4.60:1) */
+  --color-brand-strong-hover: #a8470b;
+  --color-brand-tint: #fdeee3; /* soft orange background (chips, highlights) */
+
+  /* --- Primary call-to-action button --------------------------------
+     The design draws white text on #F07824, which is only 2.83:1
+     (fails WCAG AA). Default below = navy text on the exact brand
+     orange (6.06:1). Alternative (white text, 4.60:1):
+       --color-cta: #c2540e; --color-cta-hover: #a8470b; --color-cta-fg: #ffffff;
+  ------------------------------------------------------------------ */
+  --color-cta: #f07824;
+  --color-cta-hover: #f58c42;
+  --color-cta-fg: #101c2c;
+
+  /* --- Neutrals ----------------------------------------------------- */
+  --color-surface: #f1f3f5; /* light section background */
+  --color-surface-2: #eef1f5;
+  --color-line: #e2e8f0; /* borders, dividers */
+  --color-line-strong: #cbd5e1;
+  --color-ink: #101c2c; /* primary text on light */
+  --color-body: #334155; /* long-form body text */
+  --color-muted: #5f6f84; /* secondary text; design used #64748B (4.28:1 on surface) */
+
+  /* --- Text on navy ------------------------------------------------- */
+  --color-on-navy: #ffffff;
+  --color-on-navy-soft: #d5dce6; /* hero lead paragraph (12.4:1) */
+  --color-on-navy-muted: #b7c3d3; /* footer links (9.6:1) */
+  --color-on-navy-faint: #9fb0c4; /* breadcrumb, small print (7.7:1) */
+
+  /* --- Status (form states, later phases) --------------------------- */
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+  --color-whatsapp: #128c4b; /* darker than WhatsApp green so white text passes AA */
+
+  /* --- Shape & depth ------------------------------------------------ */
+  --radius-sm: 6px;
+  --radius-md: 8px; /* buttons, inputs */
+  --radius-lg: 12px; /* cards, panels */
+  --shadow-card: 0 4px 18px rgb(16 28 44 / 0.08);
+  --shadow-card-hover: 0 14px 34px rgb(16 28 44 / 0.16);
+
+  /* --- Layout ------------------------------------------------------- */
+  --container-site: 1200px;
+  --header-height: 76px;
+
+  /* --- Motion ------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =====================================================================
+   BASE
+   ===================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-body antialiased;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* Visible, consistent keyboard focus everywhere */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-navy);
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Anchor targets land below the sticky header */
+  [id] {
+    scroll-margin-top: calc(var(--header-height) + 16px);
+  }
+}
+
+/* Respect the user's reduced-motion setting site-wide */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================================
+   UTILITIES
+   ===================================================================== */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (width < 40rem) {
+    padding-inline: 1rem;
+  }
+}
