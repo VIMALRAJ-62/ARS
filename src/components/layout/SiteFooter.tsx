@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon, YouTubeIcon } from '@/components/ui/BrandIcons'
 import { Logo } from '@/components/ui/Logo'
+import { PostalAddress } from '@/components/ui/PostalAddress'
 import { enquiryPath, mainNav, site, type SocialLinks } from '@/config/site'
 import { categories } from '@/data/categories'
 import { mailHref, telHref, whatsappHref } from '@/utils/contact'
@@ -103,12 +104,7 @@ export function SiteFooter() {
             {contact.address && (
               <li className="flex items-start gap-3">
                 <MapPin aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-brand" />
-                <address className="not-italic">
-                  {contact.address.line1}
-                  {contact.address.line2 && <>, {contact.address.line2}</>}
-                  <br />
-                  {contact.address.city}, {contact.address.state} {contact.address.postalCode}
-                </address>
+                <PostalAddress tone="dark" />
               </li>
             )}
             {contact.hours && (

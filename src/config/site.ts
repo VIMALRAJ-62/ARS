@@ -45,14 +45,26 @@ export interface SiteConfig {
       state: string
       postalCode: string
       country: string
+      /**
+       * true = example address, not the real one. The site labels it "Example address"
+       * and leaves it out of structured data. Remove once the real address is entered.
+       */
+      placeholder?: boolean
     }
     /** e.g. [{ days: 'Mon–Sat', hours: '9:30 am – 7:00 pm' }] */
     hours?: { days: string; hours: string }[]
+    /** schema.org openingHours, e.g. 'Mo-Su 00:00-23:59'. */
+    openingHoursSpec?: string
+    /** Google Maps embed URL (Share → Embed a map → copy the src). Empty = "map coming soon" panel. */
     mapEmbedUrl?: string
   }
   social: SocialLinks
   /** Shown in the footer copyright line. */
   foundingYear?: number
+  /** Founders, as named by the owner. */
+  founders: string[]
+  /** Who ARS supplies, as stated by the owner. */
+  customers: string[]
 }
 
 export const site: SiteConfig = {
@@ -75,13 +87,27 @@ export const site: SiteConfig = {
     phoneE164: '+919445683806',
     phoneDisplay: '+91 94456 83806',
     whatsappE164: '+919445683806',
-    email: undefined,
-    address: undefined,
-    hours: undefined,
+    email: 'arstraders@gmail.com',
+    // TODO(owner): EXAMPLE ADDRESS requested by the owner on 2026-11-25 until the real one is
+    // provided. Replace every line and delete `placeholder: true`.
+    address: {
+      line1: 'No. 12, Example Street',
+      line2: 'Example Area',
+      city: 'Example City',
+      state: 'Tamil Nadu',
+      postalCode: '600 000',
+      country: 'India',
+      placeholder: true,
+    },
+    hours: [{ days: 'Monday – Sunday', hours: 'Open 24 hours' }],
+    openingHoursSpec: 'Mo-Su 00:00-23:59',
+    // Left empty on purpose (owner, 2026-11-25): paste the Google Maps embed URL here later.
     mapEmbedUrl: undefined,
   },
   social: {},
   foundingYear: undefined,
+  founders: ['Sriman', 'Ram'],
+  customers: ['Shops', 'Dealers', 'Other buyers'],
 }
 
 /** Primary navigation. Product categories are injected from data/categories.ts. */

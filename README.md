@@ -67,6 +67,19 @@ Products without a photo automatically show a "Product photo coming soon" placeh
   grades, standards, prices, stock levels, certifications or company history.
 - Every category/product records its `source` (catalogue slide, design file, or demo).
 
-## Open items
-- Enquiry form delivery (email service) — deferred; WhatsApp and phone are live.
-- Company email, address, business hours, social links, domain.
+## Enquiries — how they are delivered
+There is no server. The enquiry form (Contact and `/enquiry` pages) validates the
+details, then opens **WhatsApp** or the visitor's **email app** with the enquiry
+filled in; the visitor presses Send. The site never claims an enquiry was received.
+To add automatic delivery later (e.g. Web3Forms or Formspree, free tiers), post
+`buildEnquiryText(fields)` from `src/components/forms/EnquiryForm.tsx` — see
+`src/utils/enquiry.ts`.
+
+## Before going live — checklist
+- [ ] **Replace the example address** in `src/config/site.ts` and delete `placeholder: true`
+      (until then the site shows an "Example address — to be updated" label).
+- [ ] Paste the Google Maps embed URL into `contact.mapEmbedUrl` (Google Maps → Share → Embed a map → copy the `src`).
+- [ ] Set `url` (the live domain) in `src/config/site.ts` — enables canonical URLs and sitemap.
+- [ ] Approve or edit the Vision & Mission text in `src/pages/AboutPage.tsx`.
+- [ ] Answer the open questions in `product catalouge/catalogue-review.md`.
+- [ ] Add social media links (`social` in `src/config/site.ts`) if wanted.

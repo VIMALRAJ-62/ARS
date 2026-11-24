@@ -62,6 +62,15 @@ export function HomeHero() {
 
       <a
         href="#products"
+        onClick={(e) => {
+          const target = document.getElementById('products')
+          if (!target) return
+          e.preventDefault()
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+          target.setAttribute('tabindex', '-1')
+          target.focus({ preventScroll: true })
+        }}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium text-on-navy-faint transition-colors hover:text-white md:flex"
       >
         <span>Scroll to products</span>

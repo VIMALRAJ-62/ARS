@@ -75,7 +75,8 @@
    ===================================================================== */
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* No global smooth scrolling: it made every route change visibly scroll back to the top.
+       Components that want smooth scrolling (back-to-top, in-page links) request it explicitly. */
     -webkit-text-size-adjust: 100%;
   }
 
