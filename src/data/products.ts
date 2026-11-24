@@ -4,6 +4,7 @@ import type { CategoryId, Product, ProductImage, ProductSpec, ProductVariant, Ve
  * PRODUCT CATALOGUE — source of truth: product catalouge/ARSTraders.pdf
  *
  * Rules:
+ * - "OE" labels are shown as "OEM" throughout (owner instruction, 2026-11-25).
  * - Only what the catalogue states. No invented materials, grades, standards,
  *   prices or stock levels. (The plate-washer price on p.27 is deliberately
  *   not published.)
@@ -144,10 +145,10 @@ export const products: Product[] = [
       v('Yamaha ray OEM clip', undefined, 'Yamaha Ray OEM clip', ['yamaha-ray']),
       v('passion pro clip', undefined, 'Passion Pro clip', ['passion-pro']),
       v('Pulsar 8mm OEM long Clip', '8 mm', 'Pulsar OEM long clip', ['pulsar']),
-      v('XL sup 10 mm OE clip', '10 mm', 'XL Super OE clip', ['xl-super']),
+      v('XL sup 10 mm OE clip', '10 mm', 'XL Super OEM clip', ['xl-super']),
       v('Pulsar 8mm OEM Clip', '8 mm', 'Pulsar OEM clip', ['pulsar']),
       v('Jupiter OEM Clips', undefined, 'Jupiter OEM clips', ['jupiter']),
-      v('Activa OE Shiled Clips', undefined, 'Activa OE shield clips', ['activa']),
+      v('Activa OE Shiled Clips', undefined, 'Activa OEM shield clips', ['activa']),
     ],
     relatedIds: ['metal-screw', 'circle-clip'],
   }),
@@ -240,7 +241,7 @@ export const products: Product[] = [
       v('8*16 scooty pep shield screw', '8 × 16', 'Shield screw', ['scooty-pep']),
       v('8*18mm shield screw', '8 × 18', 'Shield screw'),
       v('10mm ray shield screw small and long', '10 mm', 'Shield screw (small and long)', ['yamaha-ray']),
-      v('10*18 activa sheild screw OE', '10 × 18', 'Shield screw (OE)', ['activa']),
+      v('10*18 activa sheild screw OE', '10 × 18', 'Shield screw (OEM)', ['activa']),
       v('10*18 shield screw washer type suzuki', '10 × 18', 'Shield screw, washer type', ['suzuki']),
       v('10*20 shield screw sharp & normal', '10 × 20', 'Shield screw (sharp and normal)'),
       v('10*25 activa sheild screw (sharp)', '10 × 25', 'Shield screw (sharp)', ['activa']),
@@ -332,10 +333,10 @@ export const products: Product[] = [
     page: 3,
     specs: [{ label: 'Spanner size', value: '10' }],
     variants: [
-      v('10*15 spl mudgaurd bold oe', '10 × 15', 'Mudguard bolt (OE)', ['splendor']),
-      v('10*20 spl gear lever bold oe', '10 × 20', 'Gear lever bolt (OE)', ['splendor']),
+      v('10*15 spl mudgaurd bold oe', '10 × 15', 'Mudguard bolt (OEM)', ['splendor']),
+      v('10*20 spl gear lever bold oe', '10 × 20', 'Gear lever bolt (OEM)', ['splendor']),
       v('10*25 kitcher bold small', '10 × 25', 'Kicker bolt, small', undefined, KICKER),
-      v('10*30 spl kitcher bold oe', '10 × 30', 'Kicker bolt (OE)', ['splendor'], KICKER),
+      v('10*30 spl kitcher bold oe', '10 × 30', 'Kicker bolt (OEM)', ['splendor'], KICKER),
       v('10*35 kitcher bold', '10 × 35', 'Kicker bolt', undefined, KICKER),
       v('10*80 long bold', '10 × 80', 'Long bolt'),
     ],
@@ -409,11 +410,11 @@ export const products: Product[] = [
     category: 'bolts',
     page: 14,
     variants: [
-      v('10mm chain bolt small oe', '10 mm', 'Chain bolt, small (OE)'),
-      v('10mm chain bolt long oe', '10 mm', 'Chain bolt, long (OE)'),
-      v('11 mm chain cover bold oe (small)', '11 mm', 'Chain cover bolt, small (OE)'),
-      v('11 mm chain cover bold oe (big)', '11 mm', 'Chain cover bolt, big (OE)'),
-      v('pulsar chain cover bolt oe', undefined, 'Chain cover bolt (OE)', ['pulsar']),
+      v('10mm chain bolt small oe', '10 mm', 'Chain bolt, small (OEM)'),
+      v('10mm chain bolt long oe', '10 mm', 'Chain bolt, long (OEM)'),
+      v('11 mm chain cover bold oe (small)', '11 mm', 'Chain cover bolt, small (OEM)'),
+      v('11 mm chain cover bold oe (big)', '11 mm', 'Chain cover bolt, big (OEM)'),
+      v('pulsar chain cover bolt oe', undefined, 'Chain cover bolt (OEM)', ['pulsar']),
     ],
     relatedIds: ['case-bolt', '10mm-collar-bolt'],
   }),

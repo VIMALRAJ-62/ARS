@@ -68,13 +68,8 @@ export function ProductDetailPage() {
 
   return (
     <>
-      <Seo
-        title={`${product.name} — ${category.label}`}
-        description={description}
-        path={path}
-        image={product.images[0]?.src}
-        imageAlt={product.images[0]?.alt}
-      />
+      {/* Social preview uses the branded JPG: WhatsApp/Facebook don't reliably preview WebP product photos */}
+      <Seo title={`${product.name} — ${category.label}`} description={description} path={path} />
       <JsonLd
         data={{
           '@type': 'BreadcrumbList',

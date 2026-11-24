@@ -15,18 +15,40 @@ import { defineConfig, type Plugin } from 'vite'
  * Re-evaluate Vite 8 once Rolldown fixes CommonJS duplication.
  */
 
+/** Parses a Cloudflare/Netlify `_headers` file into [pattern, headers] rules. */
+function readHeadersFile(file: string): [string, [string, string][]][] {
+  if (!existsSync(file)) return []
+  const rules: [string, [string, string][]][] = []
+  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
+    if (!line.trim() || line.trim().startsWith('#')) continue
+    if (!/^\s/.test(line)) rules.push([line.trim(), []])
+    else if (rules.length) {
+      const i = line.indexOf(':')
+      rules[rules.length - 1][1].push([line.slice(0, i).trim(), line.slice(i + 1).trim()])
+    }
+  }
+  return rules
+}
+
+const matches = (pattern: string, path: string) =>
+  pattern.endsWith('*') ? path.startsWith(pattern.slice(0, -1)) : path === pattern
+
 /**
  * Makes `vite preview` behave like a static host serving the prerendered build:
- * /about -> /about/index.html, unknown URLs -> 404.html with status 404.
- * (Netlify, Cloudflare Pages, Vercel and similar do this out of the box.)
+ * /about -> /about/index.html, unknown URLs -> 404.html with status 404, and the
+ * `_headers` file (security + caching headers) applied as Cloudflare Pages does.
  */
 function staticHostPreview(): Plugin {
   return {
     name: 'static-host-preview',
     configurePreviewServer(server) {
       const outDir = resolve(server.config.root, server.config.build.outDir)
+      const headerRules = readHeadersFile(join(outDir, '_headers'))
       server.middlewares.use((req, res, next) => {
         const [pathname, query] = (req.url ?? '/').split('?')
+        for (const [pattern, headers] of headerRules) {
+          if (matches(pattern, pathname)) for (const [k, v] of headers) res.setHeader(k, v)
+        }
         if (pathname.includes('.')) return next() // assets
         const page = join(outDir, decodeURIComponent(pathname), 'index.html')
         if (existsSync(page)) {

@@ -20,8 +20,8 @@ import { organizationJsonLd } from '@/utils/structuredData'
 
 /*
  * Copy rules: facts here come from the owner (founders, customers, hours, channels)
- * or the catalogue (range, counts). Vision & mission were drafted at the owner's
- * request on 2026-11-25 — edit freely. No years, certifications or volume claims.
+ * or the catalogue (range, counts). Vision & mission: drafted at the owner's request and
+ * approved by the owner on 2026-11-25. No years, certifications or volume claims.
  */
 const VISION =
   'To be the first call for shops and dealers who need automotive fasteners — the place where the right part is always within reach.'

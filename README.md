@@ -102,6 +102,8 @@ To add automatic delivery later (e.g. Web3Forms or Formspree, free tiers), post
       (until then the site shows an "Example address — to be updated" label).
 - [ ] Paste the Google Maps embed URL into `contact.mapEmbedUrl` (Google Maps → Share → Embed a map → copy the `src`).
 - [ ] Set `VITE_SITE_URL` in `.env.production` once the domain exists (see "Domain" above).
-- [ ] Approve or edit the Vision & Mission text in `src/pages/AboutPage.tsx`.
+- [x] Vision & Mission text approved by the owner (2026-11-25).
+- [x] "OE" labels standardised to "OEM" (owner, 2026-11-25).
+- [ ] Deploy — step-by-step guide in **`DEPLOYMENT.md`** (Cloudflare Pages, free).
 - [ ] Answer the open questions in `product catalouge/catalogue-review.md`.
 - [ ] Add social media links (`social` in `src/config/site.ts`) if wanted.

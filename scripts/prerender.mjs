@@ -72,7 +72,7 @@ writeFileSync(join(dist, '404.html'), page(nf.html))
 // robots.txt always; sitemap.xml only once the domain is known (absolute URLs are required).
 const robots = ['User-agent: *', 'Allow: /', '']
 if (site.url) {
-  const today = new Date().toISOString().slice(0, 10)
+  const today = new Date().toLocaleDateString('en-CA') // local date, YYYY-MM-DD
   const urls = paths.map((p) => `  <url><loc>${site.url}${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod></url>`).join('\n')
   writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   robots.push(`Sitemap: ${site.url}/sitemap.xml`, '')

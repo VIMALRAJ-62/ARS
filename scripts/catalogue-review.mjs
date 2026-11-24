@@ -63,7 +63,7 @@ Reply with the question or line number and the correction — e.g. "Q6 / #107: s
   "footrost" → footrest, "engg" → engine, "carborator" → carburettor, "axel" → axle, "sheild" → shield).
 - Short vehicle codes were expanded: spl → Splendor, pul → Pulsar, act → Activa, xl sup / xlsp → XL Super,
   pep → Scooty Pep, uni → Unicorn, dis → Discover, fz → Yamaha FZ, ray → Yamaha Ray.
-- "OE" / "OEM" labels are kept exactly as the catalogue states them.
+- "OE" labels are shown as **OEM** throughout, as instructed by ARS.
 - Sizes are shown as listed ("10 × 15") — no units or meanings have been added.
 - **Not published:** the plate-washer price on page 27 ("25p/50p/1Rs"). Tell us if you want prices shown.
 - **Naming decisions** (please confirm):
