@@ -155,6 +155,19 @@ export function SiteFooter() {
         <div className="container-site flex flex-col gap-2 py-6 text-sm text-on-navy-faint md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {site.name}. All rights reserved.
+            {site.gstin && (
+              <>
+                <span aria-hidden="true" className="mx-2.5 opacity-60">
+                  |
+                </span>
+                <span className="whitespace-nowrap">
+                  <abbr title="Goods and Services Tax Identification Number" className="no-underline">
+                    GSTIN
+                  </abbr>
+                  : {site.gstin}
+                </span>
+              </>
+            )}
           </p>
           <p>{site.footerStrapline}</p>
         </div>

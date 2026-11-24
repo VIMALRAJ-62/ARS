@@ -1,4 +1,4 @@
-import type { CategoryId, Product, ProductSpec, ProductVariant, VehicleId } from '../types/catalogue'
+import type { CategoryId, Product, ProductImage, ProductSpec, ProductVariant, VehicleId } from '../types/catalogue'
 
 /**
  * PRODUCT CATALOGUE — source of truth: product catalouge/ARSTraders.pdf
@@ -11,7 +11,8 @@ import type { CategoryId, Product, ProductSpec, ProductVariant, VehicleId } from
  *   each variant's `raw` field. Lines that could not be interpreted with
  *   confidence carry a `review` question for ARS.
  * - Sizes are shown as listed ("10 × 15"); units are not assumed.
- * - Product photos: none yet — cards show a "photo coming soon" placeholder.
+ * - Product photos: only ARS's own photos (owner-approved). Products without one
+ *   show a "photo coming soon" placeholder. Stock/watermarked catalogue images are not used.
  *
  * To add a product: copy an entry, give it a unique `id`/`slug`, and set its
  * `category`. Order within a category is the order shown on the site.
@@ -40,6 +41,7 @@ interface Def {
   specs?: ProductSpec[]
   availabilityNote?: string
   relatedIds?: string[]
+  images?: ProductImage[]
 }
 
 function product(d: Def): Product {
@@ -48,7 +50,7 @@ function product(d: Def): Product {
     slug: d.id,
     name: d.name,
     category: d.category,
-    images: [],
+    images: d.images ?? [],
     variants: d.variants,
     specs: d.specs,
     availabilityNote: d.availabilityNote,
@@ -420,6 +422,10 @@ export const products: Product[] = [
     name: 'Case Bolt',
     category: 'bolts',
     page: 13,
+    // ARS's own photo (cropped from ARSTraders.pdf p. 13), approved by the owner 2026-11-25.
+    images: [
+      { src: '/images/products/case-bolt-1.webp', alt: 'Assorted flanged case bolts in different lengths', width: 490, height: 535, verified: true },
+    ],
     specs: [{ label: 'Spanner size', value: '8' }],
     variants: [
       v('10*15 pollution case bolt', '10 × 15', 'Pollution case bolt'),
@@ -562,6 +568,10 @@ export const products: Product[] = [
     name: 'Rare Items',
     category: 'other',
     page: 28,
+    // ARS's own photo (cropped from ARSTraders.pdf p. 28), approved by the owner 2026-11-25.
+    images: [
+      { src: '/images/products/activa-pulley-nut-1.webp', alt: 'Five Activa pulley nuts', width: 338, height: 406, verified: true },
+    ],
     variants: [
       v('Activa pulley nut', undefined, 'Activa pulley nut', ['activa']),
       v('Oil Drive Bolt', undefined, 'Oil drive bolt'),

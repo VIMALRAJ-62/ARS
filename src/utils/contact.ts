@@ -19,10 +19,12 @@ export interface WhatsAppEnquiry {
   pageUrl?: string
   /** Free-text requirement, e.g. what the visitor searched for but could not find. */
   requirement?: string
+  /** A specific catalogue line, e.g. "13 × 30 — Caliper bolt (Pulsar)". */
+  item?: string
 }
 
 /** Professional, prefilled WhatsApp enquiry text. */
-export function whatsappMessage({ productName, productId, categoryLabel, pageUrl, requirement }: WhatsAppEnquiry = {}): string {
+export function whatsappMessage({ productName, productId, categoryLabel, pageUrl, requirement, item }: WhatsAppEnquiry = {}): string {
   const lines = [`Hello ${site.name},`, '']
   if (requirement && !productName) {
     lines.push('I am looking for the following component:')
@@ -31,10 +33,11 @@ export function whatsappMessage({ productName, productId, categoryLabel, pageUrl
   } else if (productName) {
     lines.push('I would like to enquire about the following product:')
     lines.push(`Product: ${productName}`)
+    if (item) lines.push(`Item: ${item}`)
     if (productId) lines.push(`Product ID: ${productId}`)
     if (categoryLabel) lines.push(`Category: ${categoryLabel}`)
     if (pageUrl) lines.push(`Link: ${pageUrl}`)
-    lines.push('', 'Required size / quantity: ')
+    lines.push('', item ? 'Required quantity: ' : 'Required size / quantity: ')
   } else {
     lines.push('I would like to enquire about your automotive fasteners and hardware components.')
   }

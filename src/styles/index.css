@@ -53,7 +53,7 @@
   /* --- Status (form states, later phases) --------------------------- */
   --color-success: #15803d;
   --color-danger: #b91c1c;
-  --color-whatsapp: #128c4b; /* darker than WhatsApp green so white text passes AA */
+  --color-whatsapp: #0f7a41; /* WhatsApp-family green; white on it 5.41:1, it on white 5.41:1 (AA). #128C4B failed at 4.30 */
 
   /* --- Shape & depth ------------------------------------------------ */
   --radius-sm: 6px;

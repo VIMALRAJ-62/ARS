@@ -29,8 +29,10 @@ export interface SiteConfig {
   /** Production URL, e.g. 'https://www.example.com' — needed for canonical URLs, sitemap and Open Graph. */
   url?: string
   locale: string
+  /** GST identification number, shown in the footer. */
+  gstin?: string
   contact: {
-    /** E.164 format, digits only after '+'. */
+    /** Office phone, E.164 format. The only number published on the site (owner's instruction). */
     phoneE164: string
     phoneDisplay: string
     /** WhatsApp number in E.164; the brief specifies the verified business phone. */
@@ -66,7 +68,10 @@ export const site: SiteConfig = {
     'Automotive fasteners and hardware components — washers, clips and pins, screws, nuts, bolts, kits and other two-wheeler components.',
   url: undefined,
   locale: 'en_IN',
+  // From ARSTraders.pdf p. 1; owner approved showing it in the footer (2026-11-25).
+  gstin: '33DFDPR2213R1Z7',
   contact: {
+    // Office number only — personal numbers in the catalogue are intentionally NOT published.
     phoneE164: '+919445683806',
     phoneDisplay: '+91 94456 83806',
     whatsappE164: '+919445683806',

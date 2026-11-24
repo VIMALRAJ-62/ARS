@@ -63,7 +63,9 @@ export function ProductCard({ product, matches }: ProductCardProps) {
           src={product.images[0]?.src}
           alt=""
           ratio="16/9"
-          className="border-b border-line"
+          // Show the whole product photo (no cropping); placeholders fill the frame.
+          fit={product.images[0] ? 'contain' : 'cover'}
+          className="border-b border-line bg-white"
           imgClassName="transition-transform duration-500 group-hover:scale-105"
         />
         <Tag className="absolute left-3 top-3">{category.shortLabel ?? category.label}</Tag>

@@ -5,6 +5,7 @@ import { RouteError } from '@/components/layout/RouteError'
 import { CataloguePage } from '@/pages/CataloguePage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { ProductDetailPage } from '@/pages/ProductDetailPage'
 
 // Development-only style guide: excluded from production bundles.
 const StyleGuidePage = import.meta.env.DEV
@@ -19,7 +20,7 @@ const StyleGuidePage = import.meta.env.DEV
  *   /                       Home                      (Phase 2 ✓)
  *   /products               Catalogue                 (Phase 3 ✓)
  *   /products/:categorySlug Category listing          (Phase 3 ✓)
- *   /products/:categorySlug/:productSlug  Detail      (Phase 4)
+ *   /products/:categorySlug/:productSlug  Detail      (Phase 4 ✓)
  *   /about, /contact, /enquiry                        (Phase 5)
  */
 export const routes: RouteObject[] = [
@@ -30,6 +31,7 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: 'products', element: <CataloguePage /> },
       { path: 'products/:categorySlug', element: <CataloguePage /> },
+      { path: 'products/:categorySlug/:productSlug', element: <ProductDetailPage /> },
       ...(StyleGuidePage
         ? [
             {
