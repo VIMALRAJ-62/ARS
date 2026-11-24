@@ -1,9 +1,9 @@
 import { Outlet, ScrollRestoration } from 'react-router'
+import { FloatingActions } from './FloatingActions'
+import { SiteFooter } from './SiteFooter'
+import { SiteHeader } from './SiteHeader'
 
-/**
- * Shell shared by every page.
- * Phase 2 adds <SiteHeader /> above <main> and <SiteFooter /> below it.
- */
+/** Shell shared by every page: skip link, header, page content, footer, floating shortcuts. */
 export function RootLayout() {
   return (
     <>
@@ -13,9 +13,12 @@ export function RootLayout() {
       >
         Skip to main content
       </a>
+      <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
+      <SiteFooter />
+      <FloatingActions />
       <ScrollRestoration />
     </>
   )

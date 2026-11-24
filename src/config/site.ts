@@ -54,11 +54,11 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: 'ARS BOLTS & NUTS',
+  // Business name confirmed by the owner on 2026-11-25 to match the logo artwork.
+  // (Earlier designs and the catalogue used "ARS BOLTS & NUTS".)
+  name: 'ARS TRADERS',
   nameLead: 'ARS',
-  nameTail: 'BOLTS & NUTS',
-  // TODO(confirm): the uploaded logo reads "ARS TRADERS". Confirm whether this is the
-  // registered/legal name, the brand name, or whether the site name should change.
+  nameTail: 'TRADERS',
   logoName: 'ARS TRADERS',
   tagline: 'LIVE & LET LIVE',
   footerStrapline: 'Built for Performance | Driven by Quality',

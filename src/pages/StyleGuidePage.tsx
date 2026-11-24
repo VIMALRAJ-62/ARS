@@ -108,8 +108,8 @@ export function StyleGuidePage() {
             <div className="grid gap-6 md:grid-cols-3">
               {[
                 { label: 'As designed (fails AA)', bg: '#F07824', fg: '#FFFFFF' },
-                { label: 'A · Navy on brand orange (active)', bg: '#F07824', fg: '#101C2C' },
-                { label: 'B · White on burnt orange', bg: '#C2540E', fg: '#FFFFFF' },
+                { label: 'A · Navy on brand orange', bg: '#F07824', fg: '#101C2C' },
+                { label: 'B · White on burnt orange (chosen)', bg: '#C2540E', fg: '#FFFFFF' },
               ].map((o) => (
                 <div key={o.label} className="rounded-lg bg-navy p-6">
                   <p className="mb-4 text-sm font-semibold text-white">{o.label}</p>

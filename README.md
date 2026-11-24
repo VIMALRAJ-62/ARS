@@ -1,4 +1,4 @@
-# ARS BOLTS & NUTS — Website
+# ARS TRADERS — Website
 
 Catalogue and enquiry website for automotive fasteners and hardware.
 React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router · Lucide icons.
@@ -61,4 +61,3 @@ Products without a photo automatically show a "Product photo coming soon" placeh
 ## Open items
 - Enquiry form delivery (email service) — deferred; WhatsApp and phone are live.
 - Company email, address, business hours, social links, domain.
-- Confirm business name: logo artwork reads "ARS TRADERS"; site uses "ARS BOLTS & NUTS".

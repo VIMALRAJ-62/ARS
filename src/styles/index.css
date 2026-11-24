@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* =====================================================================
-   DESIGN TOKENS — ARS BOLTS & NUTS
+   DESIGN TOKENS — ARS TRADERS
    Source: products page design (design references/svg/products/*.svg
    and design references/prototype/products.html), approved 2026-11-24.
 
@@ -26,13 +26,14 @@
 
   /* --- Primary call-to-action button --------------------------------
      The design draws white text on #F07824, which is only 2.83:1
-     (fails WCAG AA). Default below = navy text on the exact brand
-     orange (6.06:1). Alternative (white text, 4.60:1):
-       --color-cta: #c2540e; --color-cta-hover: #a8470b; --color-cta-fg: #ffffff;
+     (fails WCAG AA). Chosen by the owner on 2026-11-25: white text on
+     burnt orange (4.60:1; hover 5.88:1).
+     Alternative kept for reference — navy text on brand orange (6.06:1):
+       --color-cta: #f07824; --color-cta-hover: #f58c42; --color-cta-fg: #101c2c;
   ------------------------------------------------------------------ */
-  --color-cta: #f07824;
-  --color-cta-hover: #f58c42;
-  --color-cta-fg: #101c2c;
+  --color-cta: #c2540e;
+  --color-cta-hover: #a8470b;
+  --color-cta-fg: #ffffff;
 
   /* --- Neutrals ----------------------------------------------------- */
   --color-surface: #f1f3f5; /* light section background */

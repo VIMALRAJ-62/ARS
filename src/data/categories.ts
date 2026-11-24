@@ -14,6 +14,8 @@ export const categories: Category[] = [
     label: 'Washers',
     summary: 'Aluminium, copper, plate and spring washers.',
     featured: true,
+    // Illustrative image from the homepage design — replace with an ARS photo when available.
+    image: { src: '/images/categories/washers.webp', alt: 'Assorted steel and copper washers', width: 250, height: 106, verified: false },
     source: { kind: 'design', ref: 'ars-bolts-nuts-home.svg' },
   },
   {
@@ -29,6 +31,7 @@ export const categories: Category[] = [
     label: 'Screws',
     summary: 'Yoke screws, metal screws and specialised screws.',
     featured: true,
+    image: { src: '/images/categories/screws.webp', alt: 'Phillips head screws', width: 250, height: 106, verified: false },
     source: { kind: 'design', ref: 'ars-bolts-nuts-home.svg' },
   },
   {
@@ -37,6 +40,7 @@ export const categories: Category[] = [
     label: 'Nuts',
     summary: 'Collar nuts, fiber lock nuts and cap nuts.',
     featured: true,
+    image: { src: '/images/categories/nuts.webp', alt: 'Hex nuts and nylon-insert lock nuts', width: 250, height: 106, verified: false },
     source: { kind: 'design', ref: 'ars-bolts-nuts-home.svg' },
   },
   {
@@ -45,6 +49,7 @@ export const categories: Category[] = [
     label: 'Bolts',
     summary: 'Automotive bolts in multiple specifications.',
     featured: true,
+    image: { src: '/images/categories/bolts.webp', alt: 'Hex head bolts', width: 250, height: 106, verified: false },
     source: { kind: 'design', ref: 'ars-bolts-nuts-home.svg' },
   },
   {

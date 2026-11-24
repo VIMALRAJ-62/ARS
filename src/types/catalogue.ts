@@ -27,6 +27,10 @@ export interface ProductImage {
 export interface CategoryImage {
   src: string
   alt: string
+  width: number
+  height: number
+  /** false = illustrative image from the design files, not a photo of ARS stock. */
+  verified: boolean
 }
 
 export interface Category {

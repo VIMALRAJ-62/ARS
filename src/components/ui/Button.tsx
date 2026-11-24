@@ -13,7 +13,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'border-transparent bg-cta text-cta-fg hover:bg-cta-hover hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgb(240_120_36/0.35)]',
+    'border-transparent bg-cta text-cta-fg hover:bg-cta-hover hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgb(194_84_14/0.35)]',
   secondary: 'border-transparent bg-navy text-white hover:bg-steel hover:-translate-y-0.5',
   outline: 'border-navy bg-transparent text-navy hover:bg-navy hover:text-white',
   'outline-light': 'border-white bg-transparent text-white hover:bg-white hover:text-navy',
