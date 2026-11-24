@@ -60,8 +60,11 @@ export function Logo({ tone = 'onDark', size = 'md', showTagline = true, linked 
 
   if (!linked) return lockup
   return (
-    <Link to="/" aria-label={`${site.name} — home`} className="inline-flex rounded-md">
+    // Accessible name comes from the visible text (+ hidden "home"), so it always
+    // contains what sighted users read (WCAG 2.5.3 Label in Name).
+    <Link to="/" className="inline-flex rounded-md">
       {lockup}
+      <span className="sr-only">, home</span>
     </Link>
   )
 }

@@ -68,7 +68,13 @@ export function ProductDetailPage() {
 
   return (
     <>
-      <Seo title={`${product.name} — ${category.label}`} description={description} path={path} image={product.images[0]?.src} />
+      <Seo
+        title={`${product.name} — ${category.label}`}
+        description={description}
+        path={path}
+        image={product.images[0]?.src}
+        imageAlt={product.images[0]?.alt}
+      />
       <JsonLd
         data={{
           '@type': 'BreadcrumbList',

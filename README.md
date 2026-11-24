@@ -1,7 +1,8 @@
 # ARS TRADERS — Website
 
 Catalogue and enquiry website for automotive fasteners and hardware.
-React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router · Lucide icons.
+React 19 · Vite 7 · TypeScript · Tailwind CSS v4 · React Router · Lucide icons.
+Every page is prerendered to static HTML at build time (fast, search-engine friendly).
 
 ## Run locally (Windows, VS Code)
 
@@ -16,8 +17,8 @@ npm run dev        # http://localhost:5173
 | Command           | What it does                                     |
 | ----------------- | ------------------------------------------------ |
 | `npm run dev`     | Development server with hot reload               |
-| `npm run build`   | Type-check, then production build into `dist/`   |
-| `npm run preview` | Serve the production build locally               |
+| `npm run build`   | Type-check, production build, then prerender every page to static HTML in `dist/` |
+| `npm run preview` | Serve `dist/` locally exactly like a static host (`/about` → `about/index.html`, unknown → `404.html`) |
 | `npm run lint`    | ESLint                                           |
 | `npm run catalogue:review` | Regenerate `product catalouge/catalogue-review.md` (catalogue wording vs website text + open questions) |
 
@@ -62,6 +63,27 @@ Run `npm run catalogue:review` afterwards to refresh the review document.
    with descriptive `alt` text and `verified: true` if it is ARS's own photo.
 Products without a photo automatically show a "Product photo coming soon" placeholder.
 
+## How the production build works
+1. `vite build` — the browser app (each page type is its own lazily loaded file).
+2. `vite build --ssr src/entry-server.tsx` — a build-time renderer (not a server).
+3. `scripts/prerender.mjs` — writes `dist/<page>/index.html` for all 45 URLs in
+   `src/prerenderPaths.ts` with real content, title, description, Open Graph tags and
+   structured data; plus `404.html`, `robots.txt` and (once the domain is set) `sitemap.xml`.
+   Search engines and link previews read this HTML directly; in the browser the app takes over.
+
+`dist/` is a plain static site — upload it to any static host. No server or database.
+
+**Build safety check:** the prerender step fails the build if React is bundled more than
+once. (Vite 8 / Rolldown 1.2.19 did this intermittently, producing a blank site — which is
+why this project uses Vite 7. See the note in `vite.config.ts`.)
+
+### Domain (when you have one)
+Create `Website/.env.production` (see `.env.example`):
+```
+VITE_SITE_URL=https://www.your-domain.in
+```
+Rebuild. This turns on canonical URLs, absolute social-preview image URLs and `sitemap.xml`.
+
 ## Data integrity rules
 - Only information supplied by ARS is published. No invented specifications,
   grades, standards, prices, stock levels, certifications or company history.
@@ -79,7 +101,7 @@ To add automatic delivery later (e.g. Web3Forms or Formspree, free tiers), post
 - [ ] **Replace the example address** in `src/config/site.ts` and delete `placeholder: true`
       (until then the site shows an "Example address — to be updated" label).
 - [ ] Paste the Google Maps embed URL into `contact.mapEmbedUrl` (Google Maps → Share → Embed a map → copy the `src`).
-- [ ] Set `url` (the live domain) in `src/config/site.ts` — enables canonical URLs and sitemap.
+- [ ] Set `VITE_SITE_URL` in `.env.production` once the domain exists (see "Domain" above).
 - [ ] Approve or edit the Vision & Mission text in `src/pages/AboutPage.tsx`.
 - [ ] Answer the open questions in `product catalouge/catalogue-review.md`.
 - [ ] Add social media links (`social` in `src/config/site.ts`) if wanted.

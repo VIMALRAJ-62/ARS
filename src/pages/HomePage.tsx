@@ -17,7 +17,7 @@ export function HomePage() {
 
   return (
     <>
-      <Seo path="/" image="/images/home/hero-fasteners.webp" />
+      <Seo path="/" />
 
       <HomeHero />
 
@@ -83,7 +83,7 @@ export function HomePage() {
             </p>
             <div className="mt-8">
               <Button to="/about" arrow>
-                Learn More
+                Learn More About Us
               </Button>
             </div>
           </div>

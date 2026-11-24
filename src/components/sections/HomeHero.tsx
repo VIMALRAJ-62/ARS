@@ -71,7 +71,8 @@ export function HomeHero() {
           target.setAttribute('tabindex', '-1')
           target.focus({ preventScroll: true })
         }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium text-on-navy-faint transition-colors hover:text-white md:flex"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium text-on-navy-soft transition-colors hover:text-white md:flex"
+        // on-navy-soft (not -faint): over the photo the faint tone measured 4.39:1 at 1440px
       >
         <span>Scroll to products</span>
         <ChevronDown aria-hidden="true" className="size-5" />

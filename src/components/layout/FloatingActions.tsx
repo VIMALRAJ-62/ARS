@@ -32,7 +32,8 @@ export function FloatingActions() {
   }
 
   return (
-    <div className="pointer-events-none fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 md:bottom-7 md:right-7">
+    // Landmark so screen-reader users can find these shortcuts by region.
+    <aside aria-label="Quick actions" className="pointer-events-none fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 md:bottom-7 md:right-7">
       <button
         type="button"
         onClick={toTop}
@@ -56,6 +57,6 @@ export function FloatingActions() {
       >
         <WhatsAppIcon className="size-7" />
       </a>
-    </div>
+    </aside>
   )
 }

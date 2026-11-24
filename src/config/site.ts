@@ -78,7 +78,9 @@ export const site: SiteConfig = {
   footerStrapline: 'Built for Performance | Driven by Quality',
   description:
     'Automotive fasteners and hardware components — washers, clips and pins, screws, nuts, bolts, kits and other two-wheeler components.',
-  url: undefined,
+  // Set VITE_SITE_URL in .env.production once a domain exists (see .env.example).
+  // Enables canonical URLs, absolute Open Graph image URLs and sitemap.xml.
+  url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || undefined,
   locale: 'en_IN',
   // From ARSTraders.pdf p. 1; owner approved showing it in the footer (2026-11-25).
   gstin: '33DFDPR2213R1Z7',

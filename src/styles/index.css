@@ -20,8 +20,11 @@
 
   --color-brand: #f07824; /* design orange: accents, text/lines ON NAVY (6.06:1) */
   --color-brand-hover: #f58c42;
-  --color-brand-strong: #c2540e; /* orange TEXT on white/light backgrounds (4.60:1) */
-  --color-brand-strong-hover: #a8470b;
+  /* Orange TEXT on light backgrounds. AA on every light surface used:
+     white 5.25, surface 4.72, surface-2 4.63, brand-tint 4.63 (axe scan, Phase 6).
+     #C2540E failed on grey (4.13). */
+  --color-brand-strong: #b54c0b;
+  --color-brand-strong-hover: #963f09;
   --color-brand-tint: #fdeee3; /* soft orange background (chips, highlights) */
 
   /* --- Primary call-to-action button --------------------------------

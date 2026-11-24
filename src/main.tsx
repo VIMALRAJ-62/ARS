@@ -14,8 +14,27 @@ import { routes } from '@/routes'
 
 const router = createBrowserRouter(routes)
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
-)
+function mount() {
+  // Production pages ship prerendered HTML (scripts/prerender.mjs). The app renders
+  // fresh over it; drop the prerendered <head> tags first so React's own <title>/<meta>
+  // replace them without duplicates.
+  document.querySelectorAll('[data-prerender]').forEach((el) => el.remove())
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <RouterProvider router={router} />
+    </StrictMode>,
+  )
+}
+
+// Wait for lazy route code before the first render, so the prerendered page stays
+// on screen instead of briefly going blank.
+if (router.state.initialized) {
+  mount()
+} else {
+  const unsubscribe = router.subscribe((state) => {
+    if (state.initialized) {
+      unsubscribe()
+      mount()
+    }
+  })
+}
