@@ -17,12 +17,18 @@ export interface WhatsAppEnquiry {
   categoryLabel?: string
   /** Page the visitor was on, so ARS can see exactly which product they mean. */
   pageUrl?: string
+  /** Free-text requirement, e.g. what the visitor searched for but could not find. */
+  requirement?: string
 }
 
 /** Professional, prefilled WhatsApp enquiry text. */
-export function whatsappMessage({ productName, productId, categoryLabel, pageUrl }: WhatsAppEnquiry = {}): string {
+export function whatsappMessage({ productName, productId, categoryLabel, pageUrl, requirement }: WhatsAppEnquiry = {}): string {
   const lines = [`Hello ${site.name},`, '']
-  if (productName) {
+  if (requirement && !productName) {
+    lines.push('I am looking for the following component:')
+    lines.push(requirement)
+    lines.push('', 'Vehicle model / size / quantity: ')
+  } else if (productName) {
     lines.push('I would like to enquire about the following product:')
     lines.push(`Product: ${productName}`)
     if (productId) lines.push(`Product ID: ${productId}`)

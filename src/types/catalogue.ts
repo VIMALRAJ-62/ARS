@@ -54,13 +54,42 @@ export type CategoryId = 'washers' | 'clips' | 'screws' | 'nuts' | 'bolts' | 'ki
 
 /** One orderable size / fitment line inside a product family. */
 export interface ProductVariant {
-  /** Size as written in the catalogue, normalised (e.g. '10 × 20 mm', '13 mm'). */
+  /** Size as listed in the catalogue, normalised for display (e.g. '10 × 20', '13 mm', '15 A'). */
   size?: string
-  /** Descriptive name of the variant, e.g. 'Gear lever bolt'. */
+  /** Descriptive name of the variant, spelling-corrected (e.g. 'Gear lever bolt (OE)'). */
   description?: string
-  /** Vehicle models the variant fits, as stated in the catalogue. */
-  fitment?: string[]
+  /** Vehicle models the variant fits, as stated in the catalogue (see data/vehicles.ts). */
+  fitment?: VehicleId[]
+  /** Exact catalogue wording this line was derived from — kept for traceability, never displayed. */
+  raw: string
+  /** Open question for ARS when the catalogue wording could not be confidently interpreted. */
+  review?: string
 }
+
+export type VehicleId =
+  | 'activa'
+  | 'apache'
+  | 'bajaj'
+  | 'ct-100'
+  | 'discover'
+  | 'jupiter'
+  | 'kinetic-honda'
+  | 'maestro'
+  | 'passion-pro'
+  | 'pulsar'
+  | 'royal-enfield'
+  | 'rx-100'
+  | 'scooty-pep'
+  | 'shine'
+  | 'splendor'
+  | 'suzuki'
+  | 'szr'
+  | 'tvs'
+  | 'unicorn'
+  | 'xl-super'
+  | 'yamaha'
+  | 'yamaha-fz'
+  | 'yamaha-ray'
 
 export interface ProductSpec {
   label: string
@@ -81,8 +110,7 @@ export interface Product {
   grade?: string
   finish?: string
   threadType?: string
-  /** Sizes available, normalised for display and filtering. */
-  sizes?: string[]
+  /** Size / fitment lines. Product-level sizes and fitment are derived from these. */
   variants?: ProductVariant[]
   specs?: ProductSpec[]
   /** Vehicle models / applications, as stated in the catalogue. */

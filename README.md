@@ -19,6 +19,7 @@ npm run dev        # http://localhost:5173
 | `npm run build`   | Type-check, then production build into `dist/`   |
 | `npm run preview` | Serve the production build locally               |
 | `npm run lint`    | ESLint                                           |
+| `npm run catalogue:review` | Regenerate `product catalouge/catalogue-review.md` (catalogue wording vs website text + open questions) |
 
 During development, `/styleguide` shows every design token and UI component.
 It is not included in production builds.
@@ -29,8 +30,10 @@ It is not included in production builds.
 src/
   config/site.ts        Company name, phone, WhatsApp, email, address, hours, socials, nav
   data/categories.ts    Product categories (order = menu/filter order)
-  data/products.ts      Product catalogue (Phase 3)
+  data/products.ts      Product catalogue — source of truth: product catalouge/ARSTraders.pdf
+  data/vehicles.ts      Vehicle names used for fitment and the "Vehicle" filter
   types/catalogue.ts    Data model for categories and products
+  utils/catalogueSearch.ts  Search/filter logic (size-format aware: 13mm = 13 mm, 13x20 = 13*20 = 13 × 20)
   styles/index.css      Design tokens (colours, fonts, radii, shadows) + base styles
   components/ui/        Reusable primitives: Button, Section, SectionHeading, Eyebrow, Tag, ImageFrame, Logo
   components/layout/    Page shell, SEO tags, error boundary
@@ -46,6 +49,12 @@ public/
 ### Updating company details
 Edit `src/config/site.ts`. Fields left `undefined` (email, address, hours, socials)
 are hidden everywhere on the site until filled in.
+
+### Adding or editing a product
+Edit `src/data/products.ts`. Each size line is written as
+`v('catalogue wording', 'size', 'description', ['vehicle-ids'])`; vehicle ids are listed in
+`src/data/vehicles.ts`. Pages, menus, filters and counts update automatically.
+Run `npm run catalogue:review` afterwards to refresh the review document.
 
 ### Adding a product photo
 1. Save the image (WebP preferred, ≥ 800 px wide) to `public/images/products/`.

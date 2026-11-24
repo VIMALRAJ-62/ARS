@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import type { RouteObject } from 'react-router'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { RouteError } from '@/components/layout/RouteError'
+import { CataloguePage } from '@/pages/CataloguePage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
@@ -16,8 +17,8 @@ const StyleGuidePage = import.meta.env.DEV
  *
  * Planned:
  *   /                       Home                      (Phase 2 ✓)
- *   /products               Catalogue                 (Phase 3)
- *   /products/:categorySlug Category listing          (Phase 3)
+ *   /products               Catalogue                 (Phase 3 ✓)
+ *   /products/:categorySlug Category listing          (Phase 3 ✓)
  *   /products/:categorySlug/:productSlug  Detail      (Phase 4)
  *   /about, /contact, /enquiry                        (Phase 5)
  */
@@ -27,6 +28,8 @@ export const routes: RouteObject[] = [
     errorElement: <RouteError />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'products', element: <CataloguePage /> },
+      { path: 'products/:categorySlug', element: <CataloguePage /> },
       ...(StyleGuidePage
         ? [
             {

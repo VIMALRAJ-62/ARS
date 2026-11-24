@@ -23,7 +23,9 @@ export const categories: Category[] = [
     slug: 'clips-and-pins',
     label: 'Clips & Pins',
     shortLabel: 'Clips & Pins',
-    source: { kind: 'design', ref: 'ars-products-page.svg' },
+    // Lists the catalogue's products in this category (ARSTraders.pdf).
+    summary: 'Shield clips, circle clips and cotter pins.',
+    source: { kind: 'catalogue', ref: 'ARSTraders.pdf, p. 2' },
   },
   {
     id: 'screws',
@@ -57,13 +59,15 @@ export const categories: Category[] = [
     slug: 'sets-and-kits',
     label: 'Sets & Special Kits',
     shortLabel: 'Sets & Kits',
-    source: { kind: 'design', ref: 'ars-products-page.svg' },
+    summary: 'Bolt and nut sets, bolt-nut-washer sets and special kits.',
+    source: { kind: 'catalogue', ref: 'ARSTraders.pdf, p. 2' },
   },
   {
     id: 'other',
     slug: 'other-components',
     label: 'Other Components',
-    source: { kind: 'design', ref: 'ars-products-page.svg' },
+    summary: 'O-rings, relays, fuses, float needles and other components.',
+    source: { kind: 'catalogue', ref: 'ARSTraders.pdf, p. 2' },
   },
 ]
 
