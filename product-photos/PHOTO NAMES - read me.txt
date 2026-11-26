@@ -1,0 +1,61 @@
+HOW TO ADD PRODUCT PHOTOS
+=========================
+1. Copy the photo into this folder (product-photos).
+2. Rename it to the product's file name below, e.g.  collar-nut.jpg
+   More photos of the same product:  collar-nut-2.jpg, collar-nut-3.jpg ...
+   (The first photo is the main one shown on the product card.)
+3. Run  npm run build  (or restart  npm run dev). Photos are resized, rotated and
+   attached to the product automatically. Phone location data is removed.
+
+To remove a photo, delete it from this folder and build again.
+Photo types: JPG, PNG or WebP. iPhone HEIC photos: send/export as JPG first.
+Tip: plain light background, good daylight, parts filling most of the picture.
+
+This list is updated automatically every time the photos are processed.
+
+WASHERS
+  Aluminium Washer.............. aluminium-washer.jpg           -
+  Copper Washer................. copper-washer.jpg              -
+  Plate Washer.................. plate-washer.jpg               -
+  Axle Washer................... axle-washer.jpg                -
+  Spring Washer................. spring-washer.jpg              -
+
+CLIPS & PINS
+  Shield Clips.................. shield-clips.jpg               -
+  Circle Clip................... circle-clip.jpg                -
+  Cotter Pin.................... cotter-pin.jpg                 -
+
+SCREWS
+  Yoke Screw.................... yoke-screw.jpg                 -
+  Washer Face Screw............. washer-face-screw.jpg          -
+  Metal Screw................... metal-screw.jpg                -
+  CSK Screw..................... csk-screw.jpg                  -
+  Phillips Pan Screw............ phillips-pan-screw.jpg         -
+  Screw / Mask Screw............ screw-mask-screw.jpg           -
+
+NUTS
+  Collar Nut.................... collar-nut.jpg                 -
+  Fiber Lock Nut................ fiber-lock-nut.jpg             -
+  Cap Nut....................... cap-nut.jpg                    -
+
+BOLTS
+  10mm Collar Bolt.............. 10mm-collar-bolt.jpg           -
+  13mm Collar Bolt.............. 13mm-collar-bolt.jpg           -
+  17mm Collar Bolt.............. 17mm-collar-bolt.jpg           -
+  19mm Collar Bolt.............. 19mm-collar-bolt.jpg           -
+  Chain Cover Bolt.............. chain-cover-bolt.jpg           -
+  Case Bolt..................... case-bolt.jpg                  -
+  Allen Bolt.................... allen-bolt.jpg                 -
+
+SETS & SPECIAL KITS
+  Bolt & Nut Set................ bolt-nut-set.jpg               -
+  Bolt, Nut & Washer Set........ bolt-nut-washer-set.jpg        -
+  Special Kits.................. special-kits.jpg               -
+
+OTHER COMPONENTS
+  O-Ring........................ o-ring.jpg                     -
+  Relay......................... relay.jpg                      -
+  Fuse.......................... fuse.jpg                       -
+  Float Needle.................. float-needle.jpg               -
+  Rare Items.................... rare-items.jpg                 -
+  Common Items.................. common-items.jpg               -

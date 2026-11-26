@@ -61,6 +61,9 @@ export function ProductCard({ product, matches }: ProductCardProps) {
       <Link to={href} tabIndex={-1} aria-hidden="true" className="relative block">
         <ImageFrame
           src={product.images[0]?.src}
+          srcSet={product.images[0]?.srcSet}
+          // Card width per layout: 4 cols ≥1280, 3 cols ≥1024, 2 cols ≥640, else full width
+          sizes="(min-width: 1280px) 280px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
           alt=""
           ratio="16/9"
           // Show the whole product photo (no cropping); placeholders fill the frame.

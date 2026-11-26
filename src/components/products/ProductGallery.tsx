@@ -41,6 +41,9 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
       >
         <ImageFrame
           src={current.src}
+          srcSet={current.srcSet}
+          // Gallery column is ~5/12 of the 1200px container on desktop, full width below
+          sizes="(min-width: 1024px) 470px, 92vw"
           alt={current.alt}
           width={current.width}
           height={current.height}
@@ -71,7 +74,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
                   i === index ? 'border-brand' : 'border-line hover:border-line-strong',
                 )}
               >
-                <ImageFrame src={img.src} alt="" ratio="1/1" fit="contain" imgClassName="p-1!" />
+                <ImageFrame src={img.src} srcSet={img.srcSet} sizes="100px" alt="" ratio="1/1" fit="contain" imgClassName="p-1!" />
               </button>
             </li>
           ))}

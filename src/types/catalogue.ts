@@ -15,8 +15,10 @@ export interface DataSource {
 }
 
 export interface ProductImage {
-  /** Path under /public, e.g. '/images/products/collar-nut-1.webp'. */
+  /** Path under /public, e.g. '/images/products/collar-nut-1.webp'. Largest available size. */
   src: string
+  /** Responsive sources, e.g. '/a-600.webp 600w, /a-1200.webp 1200w' (set by the photo script). */
+  srcSet?: string
   alt: string
   width?: number
   height?: number

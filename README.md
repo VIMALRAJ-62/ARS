@@ -20,6 +20,7 @@ npm run dev        # http://localhost:5173
 | `npm run build`   | Type-check, production build, then prerender every page to static HTML in `dist/` |
 | `npm run preview` | Serve `dist/` locally exactly like a static host (`/about` → `about/index.html`, unknown → `404.html`) |
 | `npm run lint`    | ESLint                                           |
+| `npm run photos`  | Process photos in `product-photos/` (also runs automatically with dev/build) |
 | `npm run catalogue:review` | Regenerate `product catalouge/catalogue-review.md` (catalogue wording vs website text + open questions) |
 
 During development, `/styleguide` shows every design token and UI component.
@@ -57,11 +58,21 @@ Edit `src/data/products.ts`. Each size line is written as
 `src/data/vehicles.ts`. Pages, menus, filters and counts update automatically.
 Run `npm run catalogue:review` afterwards to refresh the review document.
 
-### Adding a product photo
-1. Save the image (WebP preferred, ≥ 800 px wide) to `public/images/products/`.
-2. Add it to the product's `images` array in `src/data/products.ts`
-   with descriptive `alt` text and `verified: true` if it is ARS's own photo.
+### Adding product photos (easy way)
+1. Copy photos into **`Website/product-photos/`**, named after the product —
+   e.g. `collar-nut.jpg`, `collar-nut-2.jpg`. Every valid name is listed in
+   `product-photos/PHOTO NAMES - read me.txt` (kept up to date automatically).
+2. Run `npm run build` (or `npm run dev`, or just `npm run photos`).
+
+`scripts/product-photos.mjs` then auto-rotates each photo, removes EXIF/GPS metadata,
+makes 600 px and 1200 px WebP versions in `public/images/products/auto/`, and writes
+`src/data/productPhotos.generated.ts`. Mistyped names are reported with a suggestion
+(the build does not fail). Deleting a photo from the folder removes it from the site.
+JPG, PNG and WebP are supported; iPhone HEIC photos must be exported as JPG.
+
 Products without a photo automatically show a "Product photo coming soon" placeholder.
+(Photos can also be listed by hand in a product's `images` array in `src/data/products.ts`;
+folder photos are shown first.)
 
 ## How the production build works
 1. `vite build` — the browser app (each page type is its own lazily loaded file).
