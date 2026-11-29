@@ -120,7 +120,7 @@ export function AboutPage() {
                     height={800}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/5] w-full bg-white object-cover object-top"
+                    className="aspect-4/5 w-full bg-white object-cover object-top"
                   />
                   <figcaption className="border-t-4 border-brand px-6 py-5 text-center">
                     <span className="block font-display text-2xl font-bold text-ink">{person.name}</span>
