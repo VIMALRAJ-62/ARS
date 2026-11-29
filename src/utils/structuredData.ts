@@ -13,7 +13,18 @@ export function organizationJsonLd(): Record<string, unknown> {
     logo: absoluteUrl('/images/brand/logo-full-600.png'),
     telephone: contact.phoneE164,
     ...(contact.email ? { email: contact.email } : {}),
-    ...(site.founders.length ? { founder: site.founders.map((name) => ({ '@type': 'Person', name })) } : {}),
+    ...(site.founders.length
+      ? {
+          founder: site.founders.map((name) => {
+            const leader = site.leadership.find((l) => l.name === name)
+            return {
+              '@type': 'Person',
+              name,
+              ...(leader ? { jobTitle: leader.role, image: absoluteUrl(leader.photo.src640) } : {}),
+            }
+          }),
+        }
+      : {}),
     ...(site.gstin ? { taxID: site.gstin } : {}),
     ...(a && !a.placeholder
       ? {

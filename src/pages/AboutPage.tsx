@@ -97,8 +97,47 @@ export function AboutPage() {
         </div>
       </Section>
 
+      {/* Leadership — owner-supplied photo and titles (2026-11-29) */}
+      {site.leadership.length > 0 && (
+        <Section tone="surface" aria-labelledby="leadership-title">
+          <SectionHeading
+            id="leadership-title"
+            eyebrow="Leadership"
+            title="Our Managing Directors"
+            lead={`${site.name} is led by its founders, ${site.leadership.map((p) => p.name).join(' and ')}.`}
+            align="center"
+          />
+          <ul className="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
+            {site.leadership.map((person) => (
+              <li key={person.name}>
+                <figure className="overflow-hidden rounded-lg border border-line bg-white shadow-card">
+                  <img
+                    src={person.photo.src640}
+                    srcSet={`${person.photo.src400} 400w, ${person.photo.src640} 640w`}
+                    sizes="(min-width: 640px) 360px, 92vw"
+                    alt={`${person.name}, ${person.role} of ${site.name}`}
+                    width={640}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/5] w-full bg-white object-cover object-top"
+                  />
+                  <figcaption className="border-t-4 border-brand px-6 py-5 text-center">
+                    <span className="block font-display text-2xl font-bold text-ink">{person.name}</span>
+                    <span className="mt-1 block text-sm font-semibold uppercase tracking-[0.08em] text-brand-strong">
+                      {person.role}
+                    </span>
+                    <span className="mt-1 block text-sm text-muted">Co-founder, {site.name}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {/* Business activities / portfolio */}
-      <Section tone="surface" aria-labelledby="range-title">
+      <Section aria-labelledby="range-title">
         <SectionHeading
           id="range-title"
           eyebrow="What we supply"
@@ -138,13 +177,13 @@ export function AboutPage() {
       </Section>
 
       {/* Customers */}
-      <Section aria-labelledby="customers-title">
+      <Section tone="surface" aria-labelledby="customers-title">
         <SectionHeading id="customers-title" eyebrow="Who we serve" title="Supplying shops, dealers and more" align="center" />
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {site.customers.map((name, i) => {
             const Icon = customerIcons[i] ?? Users
             return (
-              <li key={name} className="rounded-lg border border-line p-6 text-center">
+              <li key={name} className="rounded-lg border border-line bg-white p-6 text-center">
                 <span aria-hidden="true" className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-brand-tint text-brand-strong">
                   <Icon className="size-6" />
                 </span>

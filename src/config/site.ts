@@ -63,6 +63,8 @@ export interface SiteConfig {
   foundingYear?: number
   /** Founders, as named by the owner. */
   founders: string[]
+  /** Managing directors shown on the About page (owner-supplied photo). No personal phone numbers. */
+  leadership: { name: string; role: string; photo: { src400: string; src640: string } }[]
   /** Who ARS supplies, as stated by the owner. */
   customers: string[]
 }
@@ -109,6 +111,16 @@ export const site: SiteConfig = {
   social: {},
   foundingYear: undefined,
   founders: ['Sriman', 'Ram'],
+  // Owner, 2026-11-29: both are Managing Directors. Photo: Assets/team/managing-directors-original.jpg
+  // (left = Ram, right = Sriman, confirmed by the owner), cropped into the files below.
+  leadership: [
+    { name: 'Ram', role: 'Managing Director', photo: { src400: '/images/team/ram-400.webp', src640: '/images/team/ram-640.webp' } },
+    {
+      name: 'Sriman',
+      role: 'Managing Director',
+      photo: { src400: '/images/team/sriman-400.webp', src640: '/images/team/sriman-640.webp' },
+    },
+  ],
   customers: ['Shops', 'Dealers', 'Other buyers'],
 }
 
