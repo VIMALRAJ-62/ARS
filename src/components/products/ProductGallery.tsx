@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Maximize2, X } from 'lucide-react'
+import { Info, Maximize2, X } from 'lucide-react'
 import { ImageFrame } from '@/components/ui/ImageFrame'
 import type { ProductImage } from '@/types/catalogue'
 import { cn } from '@/utils/cn'
@@ -31,13 +31,18 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
     )
   }
 
+  const isIllustration = current.kind === 'illustration'
+
   return (
     <div>
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
         aria-label={`Enlarge image: ${current.alt}`}
-        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line bg-white"
+        className={cn(
+          'group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line',
+          isIllustration ? 'bg-illustration' : 'bg-white',
+        )}
       >
         <ImageFrame
           src={current.src}
@@ -47,10 +52,11 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           alt={current.alt}
           width={current.width}
           height={current.height}
-          ratio="1/1"
+          // Illustrations are drawn at 4:3, so they fill the frame exactly
+          ratio={isIllustration ? '4/3' : '1/1'}
           fit="contain"
           priority
-          imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
+          imgClassName={cn('transition-transform duration-500 group-hover:scale-[1.03]', isIllustration && 'p-0!')}
         />
         <span
           aria-hidden="true"
@@ -59,6 +65,13 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           <Maximize2 className="size-3.5" /> Enlarge
         </span>
       </button>
+
+      {isIllustration && (
+        <p className="mt-2.5 flex items-start gap-1.5 text-[13px] leading-snug text-muted">
+          <Info aria-hidden="true" className="mt-px size-4 shrink-0" />
+          Illustration of the product type — the actual part may look different. Product photo coming soon.
+        </p>
+      )}
 
       {images.length > 1 && (
         <ul className="mt-3 grid grid-cols-5 gap-2" aria-label="More images">

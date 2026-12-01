@@ -8,6 +8,7 @@ import { getCategory } from '@/data/categories'
 import { productFitment, productSizes } from '@/data/products'
 import { vehicleName } from '@/data/vehicles'
 import type { Product, ProductVariant } from '@/types/catalogue'
+import { cn } from '@/utils/cn'
 import { whatsappHref } from '@/utils/contact'
 import { absoluteUrl, productPath } from '@/utils/paths'
 
@@ -52,6 +53,7 @@ export function ProductCard({ product, matches }: ProductCardProps) {
   const items = sizes.length === 0 ? [...new Set(variants.map((v) => v.description).filter((d): d is string => !!d))] : []
   const fitment = productFitment(product).map(vehicleName)
   const titleId = `product-${product.id}`
+  const isIllustration = product.images[0]?.kind === 'illustration'
 
   return (
     <article
@@ -68,10 +70,16 @@ export function ProductCard({ product, matches }: ProductCardProps) {
           ratio="16/9"
           // Show the whole product photo (no cropping); placeholders fill the frame.
           fit={product.images[0] ? 'contain' : 'cover'}
-          className="border-b border-line bg-white"
-          imgClassName="transition-transform duration-500 group-hover:scale-105"
+          // Illustrations sit on their own background colour so the frame is seamless.
+          className={cn('border-b border-line', isIllustration ? 'bg-illustration' : 'bg-white')}
+          imgClassName={cn('transition-transform duration-500 group-hover:scale-105', isIllustration && 'p-0!')}
         />
         <Tag className="absolute left-3 top-3">{category.shortLabel ?? category.label}</Tag>
+        {isIllustration && (
+          <span className="absolute bottom-2 right-2 rounded-sm bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">
+            Illustration
+          </span>
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col p-5">

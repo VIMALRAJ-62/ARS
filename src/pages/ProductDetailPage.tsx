@@ -57,6 +57,7 @@ export function ProductDetailPage() {
   const lines = product.variants?.length ?? 0
   const related = (product.relatedIds ?? []).map(getProduct).filter((p): p is Product => !!p)
   const description = describe(product)
+  const photos = product.images.filter((i) => i.kind !== 'illustration')
   const whatsapp = whatsappHref({ productName: product.name, productId: product.id, categoryLabel: category.label, pageUrl: absoluteUrl(path) })
 
   const crumbs = [
@@ -88,7 +89,8 @@ export function ProductDetailPage() {
           category: category.label,
           description,
           url: absoluteUrl(path),
-          ...(product.images.length ? { image: product.images.map((i) => absoluteUrl(i.src)) } : {}),
+          // Only real photos go to search engines, never illustrations
+          ...(photos.length ? { image: photos.map((i) => absoluteUrl(i.src)) } : {}),
           ...(sizes.length ? { size: sizes.slice(0, 20).join(', ') } : {}),
         }}
       />

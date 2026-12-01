@@ -41,6 +41,7 @@
   /* --- Neutrals ----------------------------------------------------- */
   --color-surface: #f1f3f5; /* light section background */
   --color-surface-2: #eef1f5;
+  --color-illustration: #f2f5f8; /* = background of product illustrations (seamless frames) */
   --color-line: #e2e8f0; /* borders, dividers */
   --color-line-strong: #cbd5e1;
   --color-ink: #101c2c; /* primary text on light */

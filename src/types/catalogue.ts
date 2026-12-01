@@ -24,6 +24,8 @@ export interface ProductImage {
   height?: number
   /** true only for photographs confirmed as ARS's own products. */
   verified: boolean
+  /** 'illustration' = drawn representative image (labelled on the site); default 'photo'. */
+  kind?: 'photo' | 'illustration'
 }
 
 export interface CategoryImage {
